@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>사보텐데이 10초 맞추기</title>
-<meta name="claude:search" content="손님이 휴대폰으로 하는 10초 맞추기 스톱워치 게임입니다. 메인메뉴를 주문한 손님이 참여합니다. 시작을 눌러 정확히 10.00초에 멈추면 되고, 기록과 관계없이 히레미니카츠 2P 증정 화면이 나와 직원에게 보여 줍니다. 위쪽에 사보텐데이 배너가 있고, 황금색 배경의 접시 둘레에서 돈카츠 열 조각이 1초마다 하나씩 튀겨집니다. 타이밍 게임, 스톱워치 챌린지, 매장 이벤트.">
+<meta name="claude:search" content="손님이 휴대폰으로 하는 10초 맞추기 스톱워치 게임입니다. 메인메뉴를 주문한 손님이 참여합니다. 시작을 눌러 정확히 10.00초에 멈추면 되고, 기록과 관계없이 히레미니카츠 2P 증정 화면이 나와 직원에게 보여 줍니다. 위쪽에 사보텐데이 배너가 있고, 황금색 배경의 접시 둘레에서 돈카츠 열 조각이 1초마다 하나씩 튀겨집니다. 아래 버튼을 누르면 기름 냄비 속 히레카츠가 10초에 황금빛으로 익는 카츠 튀기기 게임으로 바뀝니다. 타이밍 게임, 스톱워치 챌린지, 매장 이벤트.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@500;700;900&display=swap">
 <style>
 :root{color-scheme:light;--gold:#ffbd35;--ink:#3b1a08;--green:#17663a;--cream:#fff8e6;--red:#c8001a}
@@ -24,7 +24,14 @@ body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow-y:au
 main{flex:1 1 0;min-height:0;width:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(120px,1fr) auto auto;justify-items:center;gap:clamp(6px,1.4vh,14px);text-align:center;padding:clamp(8px,2vh,20px) max(16px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 h1{font-size:clamp(28px,min(10vw,5.6vh),64px)}
 .sub{font-size:clamp(14px,min(4.4vw,2.5vh),24px);line-height:1.4;font-weight:700;margin-top:4px}
-#dish{width:100%;height:100%;max-width:680px;display:block}
+#dish,#pot{width:100%;height:100%;max-width:680px;display:block}
+body:not(.fry) #pot,.fry #dish{display:none}
+#ft{font:900 88px "Noto Sans KR",sans-serif;fill:var(--ink);font-variant-numeric:tabular-nums}
+#fm{flex:none;font-weight:900;font-size:clamp(15px,2.8vh,24px);line-height:1.3}.fry #pot{display:flex;flex-direction:column}#pot svg{flex:1 1 0;min-height:0;width:100%}
+#rays,#steam{opacity:0;transition:opacity .15s}.bb{opacity:.35}
+.cook .bb{animation:bub .7s ease-in-out infinite alternate}.cook .bb:nth-child(2){animation-delay:-.25s}.cook .bb:nth-child(3){animation-delay:-.5s;animation-duration:.55s}
+@keyframes bub{from{opacity:.15}to{opacity:1}}
+#mode{min-height:44px;border:2px solid var(--ink);border-radius:99px;background:#fff8e6;padding:0 18px}#mode:disabled,#snd:disabled{opacity:.45}
 .k .c{fill:#ffe9b5;stroke:#e9c77d;transition:fill .3s,stroke .3s}
 .k .d{fill:#e9c77d;transition:fill .3s}
 .k.on .c{fill:#c96a14;stroke:#8a3f08}.k.on .d{fill:#f3a83c}
@@ -40,7 +47,7 @@ footer{font-size:15px}
 #bar img{width:min(100%,60vh,640px)}
 main{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:minmax(0,1fr) auto auto;column-gap:4vw;max-width:1300px;margin:auto}
 header{align-self:end;padding-bottom:4px}h1{font-size:clamp(26px,min(6vw,11vh),84px)}.sub{font-size:clamp(14px,min(2.2vw,3.6vh),24px)}
-#dish{grid-column:2;grid-row:1/4}.act,footer{grid-column:1}#go{height:clamp(60px,17vh,124px)}}
+#dish,#pot{grid-column:2;grid-row:1/4}.act,footer{grid-column:1}#go{height:clamp(60px,17vh,124px)}}
 @media(orientation:landscape) and (max-height:480px){#res[open]{display:grid;grid-template-columns:1fr 1fr;width:min(94vw,760px)}#res>div{align-content:center}.gift svg{display:none}}
 </style>
 <div id="bar"><img src="banner.png" width="537" height="180" alt="사보텐데이, 매달 10일. Saboten"></div>
@@ -54,8 +61,16 @@ header{align-self:end;padding-bottom:4px}h1{font-size:clamp(26px,min(6vw,11vh),8
 <text id="time" x="220" y="238" text-anchor="middle">0.00</text>
 <text id="msg" x="220" y="274" text-anchor="middle">목표는 10.00초</text>
 </svg>
+<div id="pot"><svg viewBox="0 0 400 440" role="img" aria-label="기름 냄비 속에서 튀겨지는 히레카츠와 초시계">
+<defs><radialGradient id="oil" cx=".42" cy=".36" r=".7"><stop offset="0" stop-color="#ffd75e"/><stop offset=".7" stop-color="#eda21f"/><stop offset="1" stop-color="#bd6d0c"/></radialGradient><linearGradient id="iron" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b625c"/><stop offset=".5" stop-color="#37302c"/><stop offset="1" stop-color="#1d1816"/></linearGradient></defs>
+<g transform="translate(0 66)"><g id="rays" fill="#ffdc7d"></g><ellipse cx="210" cy="212" rx="180" ry="158" fill="#d98c12"/>
+<rect x="8" y="160" width="60" height="62" rx="20" fill="none" stroke="#2a2421" stroke-width="15"/><rect x="332" y="160" width="60" height="62" rx="20" fill="none" stroke="#1d1816" stroke-width="15"/>
+<ellipse cx="200" cy="194" rx="176" ry="158" fill="url(#iron)"/><ellipse cx="200" cy="196" rx="158" ry="140" fill="#17110e"/><ellipse cx="200" cy="199" rx="156" ry="136" fill="url(#oil)"/>
+<path d="M66 150Q90 92 150 76" fill="none" stroke="#fff3b8" stroke-width="7" stroke-linecap="round" opacity=".7"/><g id="bubs"></g><g id="meat"></g>
+<g id="steam" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"><path d="M130 96q-12-14 0-27t0-26"/><path d="M202 90q-12-14 0-27t0-26"/><path d="M274 96q-12-14 0-27t0-26"/></g></g>
+<text id="ft" x="200" y="80" text-anchor="middle">0.00</text></svg><p id="fm"></p></div>
 <div class="act"><button id="go">시작</button></div>
-<footer><button id="snd" class="lnk" aria-pressed="true">소리 켜짐</button></footer>
+<footer><button id="mode">카츠 튀기기 게임 하기</button><button id="snd" class="lnk" aria-pressed="true">소리 켜짐</button></footer>
 </main>
 
 <style>
@@ -94,27 +109,52 @@ const fmt=c=>(c/100).toFixed(2);
 const two=n=>String(n).padStart(2,'0');
 let sound=store.get('saboten10-sound')!==false;
 
+// 카츠 튀기기: 생것, 황금빛, 진한 갈색 세 장을 겹쳐 투명도로 익힘
+const BODY='M88 196Q82 140 132 118Q176 92 232 104Q296 104 314 152Q332 198 304 240Q272 280 212 280Q152 288 114 258Q92 236 88 196Z';
+const LOOK=[['d9b877','fff3d2','edd6a0','c9a563'],['a8500c','ffcf6b','d98422','8f420a'],['5a290c','b56e30','8a4a1c','4a2009']];
+let fryMode=false,layers=null;
+const cookKatsu=()=>{let sd=99;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+  const mix=(a,b,t)=>'rgb('+[0,2,4].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-t)+parseInt(b.substr(i,2),16)*t))+')';
+  const cr=Array.from({length:950},()=>{const a=rnd()*6.283,r=Math.sqrt(rnd()),x=202+118*r*Math.cos(a),y=192+94*r*Math.sin(a),l=Math.max(0,Math.min(1,.5-((x-202)/118*.28+(y-192)/94*.42)+(rnd()-.5)*.75)),z=3+rnd()*5.5,q=rnd()*6.3;
+    return{l,p:[0,1.5,2.7,4.3].map(d=>[x+Math.cos(q+d)*z*(.6+rnd()*.7),y+Math.sin(q+d)*z*(.45+rnd()*.6)])}});
+  const P=new Path2D(BODY);
+  $('meat').innerHTML=`<path d="${BODY}" transform="translate(7 12)" fill="#a85f0a" opacity=".6"/>`+LOOK.map(([lo,hi,b,e])=>{
+    const cv=document.createElement('canvas');cv.width=650;cv.height=525;const g=cv.getContext('2d');g.scale(2.5,2.5);g.translate(-72,-88);
+    g.fillStyle='#'+b;g.strokeStyle='#'+e;g.lineWidth=7;g.lineJoin='round';g.fill(P);g.stroke(P);g.clip(P);
+    for(const c of cr){g.fillStyle=mix(lo,hi,c.l);g.beginPath();c.p.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.fill()}
+    return`<image href="${cv.toDataURL()}" x="72" y="88" width="260" height="210"/>`}).join('');
+  layers=[...$('meat').querySelectorAll('image')];
+  let b=['','',''];for(let i=0;i<54;i++){const a=rnd()*6.283,d=1.06+rnd()*.17,x=202+124*d*Math.cos(a),y=194+103*d*Math.sin(a),z=3+rnd()*7;
+    b[i%3]+=`<circle cx="${x}" cy="${y}" r="${z}" fill="#fff2b8" fill-opacity=".55" stroke="#fffbe2" stroke-width="1.8"/><circle cx="${x-z*.3}" cy="${y-z*.3}" r="${z*.25}" fill="#fff"/>`}
+  $('bubs').innerHTML=b.map(x=>`<g class="bb">${x}</g>`).join('');
+  $('rays').innerHTML=Array.from({length:20},(_,i)=>{const f=k=>`${200+215*Math.cos((i+k)*Math.PI/10)} ${190+215*Math.sin((i+k)*Math.PI/10)}`;return`<path d="M200 190L${f(-.22)}L${f(.22)}Z"/>`}).join('')};
+const fryDraw=(ms,idle)=>{if(!layers)return;const c=Math.floor(ms/10+1e-6),gold=c>=995&&c<=1050;
+  $('ft').textContent=fmt(c);
+  $('fm').textContent=idle?'10.00초에 딱 맞게 튀겨 주세요':c<300?'이제 막 튀기는 중!':c<800?'노릇노릇 익는 중!':c<995?'거의 다 됐어요!':gold?'황금빛으로 바삭!':'앗, 조금 더 튀겨졌어요!';
+  layers[1].style.opacity=Math.min(1,(ms/10000)**1.3);layers[2].style.opacity=Math.max(0,Math.min(1,(ms-10300)/3500));
+  $('rays').style.opacity=gold?1:0;$('steam').style.opacity=c>=800?.85:0};
+
 let ac;
 const beep=(f,at=0,len=.12)=>{if(!sound)return;try{ac??=new AudioContext;ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)}catch{}};
 
 let running=false,t0=0,raf=0;
 const LIMIT=20000;
-const ready=()=>{$('time').textContent='0.00';$('msg').textContent='목표는 10.00초';ks.forEach(k=>k.classList.remove('on'));$('go').textContent='시작';$('go').classList.remove('stop');false;$('snd').disabled=false};
+const ready=()=>{$('time').textContent='0.00';$('msg').textContent='목표는 10.00초';ks.forEach(k=>k.classList.remove('on'));$('go').textContent='시작';$('go').classList.remove('stop');false;$('pot').classList.remove('cook');fryDraw(0,true);$('mode').disabled=$('snd').disabled=false};
 const tick=()=>{if(!running)return;const ms=Math.max(0,performance.now()-t0);
   if(ms>=LIMIT)return stop(t0+LIMIT);
   $('time').textContent=fmt(Math.floor(ms/10));$('msg').textContent='10.00초에 멈추세요';
-  ks.forEach((k,i)=>k.classList.toggle('on',ms>=(i+1)*1000));
+  ks.forEach((k,i)=>k.classList.toggle('on',ms>=(i+1)*1000));fryDraw(ms);
   raf=requestAnimationFrame(tick)};
-const start=t=>{running=true;t0=t;$('go').textContent='멈춰!';$('go').classList.add('stop');$('snd').disabled=true;beep(660);tick()};
+const start=t=>{running=true;t0=t;$('go').textContent='멈춰!';$('go').classList.add('stop');$('pot').classList.add('cook');$('mode').disabled=$('snd').disabled=true;beep(660);tick()};
 const stop=t=>{running=false;cancelAnimationFrame(raf);
   const c=Math.floor((t-t0)/10+1e-6),a=Math.abs(c-1000);
-  $('time').textContent=fmt(c);$('msg').textContent='';ks.forEach((k,i)=>k.classList.toggle('on',c>=(i+1)*100));
+  $('time').textContent=fmt(c);$('msg').textContent='';ks.forEach((k,i)=>k.classList.toggle('on',c>=(i+1)*100));$('pot').classList.remove('cook');fryDraw(c*10);
   show(c);
   (a===0?[523,659,784,1047]:[523,784]).forEach((f,i)=>beep(f,i*.13,.25))};
 let lock=0,clock=0;
 const now=()=>{const d=new Date;$('when').textContent=`${d.getMonth()+1}월 ${d.getDate()}일 ${two(d.getHours())}:${two(d.getMinutes())}:${two(d.getSeconds())}`};
 const show=c=>{const d=c-1000,a=Math.abs(d);
-  $('rt').textContent=a===0?'완벽한 10초!':a<=10?'정말 아까워요!':a<=50?'감이 좋으시네요!':a<=150?'꽤 가까웠어요!':'참여해 주셔서 감사합니다!';
+  $('rt').textContent=fryMode?(a===0?'완벽한 황금빛 10초!':a<=50?'황금빛으로 바삭!':d<0?'조금 더 튀겨야 해요!':'조금 더 튀겨졌어요!'):a===0?'완벽한 10초!':a<=10?'정말 아까워요!':a<=50?'감이 좋으시네요!':a<=150?'꽤 가까웠어요!':'참여해 주셔서 감사합니다!';
   $('rv').textContent=fmt(c)+'초';
   $('rd').textContent=a===0?'정확히 맞히셨습니다':`10초보다 ${fmt(a)}초 ${d<0?'빨랐어요':'늦었어요'}`;
   now();lock=performance.now()+1000;clearInterval(clock);clock=setInterval(now,1000);$('res').showModal()};
@@ -126,6 +166,8 @@ $('go').addEventListener('contextmenu',e=>e.preventDefault());
 const full=()=>{const r=document.documentElement;if(document.fullscreenElement||document.webkitFullscreenElement)return;
   try{const p=r.requestFullscreen?r.requestFullscreen({navigationUI:'hide'}):r.webkitRequestFullscreen?.();p?.catch?.(()=>{})}catch{}};
 $('go').addEventListener('pointerup',()=>{try{ac?.resume()}catch{}if(running)full()});
+$('mode').onclick=()=>{if(running)return;fryMode=!fryMode;if(!layers)cookKatsu();document.body.classList.toggle('fry',fryMode);
+  $('mode').textContent=fryMode?'기본 게임 하기':'카츠 튀기기 게임 하기';ready()};
 $('next').onclick=()=>{if(performance.now()>lock)$('res').close()};
 $('res').addEventListener('close',()=>{clearInterval(clock);ready();$('go').focus({preventScroll:true})});
 const label=()=>{$('snd').textContent=sound?'소리 켜짐':'소리 꺼짐';$('snd').setAttribute('aria-pressed',sound)};
