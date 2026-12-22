@@ -24,10 +24,12 @@ body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow-y:au
 main{flex:1 1 0;min-height:0;width:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(120px,1fr) auto auto;justify-items:center;gap:clamp(6px,1.4vh,14px);text-align:center;padding:clamp(8px,2vh,20px) max(16px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 h1{font-size:clamp(28px,min(10vw,5.6vh),64px)}
 .sub{font-size:clamp(14px,min(4.4vw,2.5vh),24px);line-height:1.4;font-weight:700;margin-top:4px}
-#dish,#pot{width:100%;height:100%;max-width:680px;display:block}
+/* Safari는 grid 안 SVG의 height:100%를 비율로 키우므로 절대 위치로 칸 안에 고정 */
+#stage{position:relative;width:100%;height:auto;min-height:0;align-self:stretch;overflow:hidden}
+#dish,#pot{position:absolute;top:0;left:0;width:100%;height:100%;display:block}
 body:not(.fry) #pot,.fry #dish{display:none}
 #ft{font:900 88px "Noto Sans KR",sans-serif;fill:var(--ink);font-variant-numeric:tabular-nums}
-#fm{flex:none;font-weight:900;font-size:clamp(15px,2.8vh,24px);line-height:1.3}.fry #pot{display:flex;flex-direction:column}#pot svg{flex:1 1 0;min-height:0;width:100%}
+#fm{flex:none;font-weight:900;font-size:clamp(15px,2.8vh,24px);line-height:1.3}#pot svg{position:absolute;top:0;left:0;width:100%;height:calc(100% - clamp(22px,4vh,34px))}#fm{position:absolute;bottom:0;left:0;right:0}
 #rays,#steam{opacity:0;transition:opacity .15s}.bb{opacity:.35}
 .cook .bb{animation:bub .7s ease-in-out infinite alternate}.cook .bb:nth-child(2){animation-delay:-.25s}.cook .bb:nth-child(3){animation-delay:-.5s;animation-duration:.55s}
 @keyframes bub{from{opacity:.15}to{opacity:1}}
@@ -47,13 +49,13 @@ footer{font-size:15px}
 #bar img{width:min(100%,60vh,640px)}
 main{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:minmax(0,1fr) auto auto;column-gap:4vw;max-width:1300px;margin:auto}
 header{align-self:end;padding-bottom:4px}h1{font-size:clamp(26px,min(6vw,11vh),84px)}.sub{font-size:clamp(14px,min(2.2vw,3.6vh),24px)}
-#dish,#pot{grid-column:2;grid-row:1/4}.act,footer{grid-column:1}#go{height:clamp(60px,17vh,124px)}}
+#stage{grid-column:2;grid-row:1/4}.act,footer{grid-column:1}#go{height:clamp(60px,17vh,124px)}}
 @media(orientation:landscape) and (max-height:480px){#res[open]{display:grid;grid-template-columns:1fr 1fr;width:min(94vw,760px)}#res>div{align-content:center}.gift svg{display:none}}
 </style>
 <div id="bar"><img src="banner.png" width="537" height="180" alt="사보텐데이, 매달 10일. Saboten"></div>
 <main>
 <header><h1>10초를 맞춰라!</h1><p class="sub">참여만 해도 히레미니카츠 2P 증정<br>메인메뉴 주문 시 참여 가능</p></header>
-<svg id="dish" viewBox="0 0 440 440" role="img" aria-label="돈카츠 열 조각이 둘러싼 접시 위의 초시계">
+<div id="stage"><svg id="dish" viewBox="0 0 440 440" role="img" aria-label="돈카츠 열 조각이 둘러싼 접시 위의 초시계">
 <ellipse cx="228" cy="236" rx="204" ry="202" fill="#dc8f14"/>
 <circle cx="220" cy="220" r="206" fill="#fff8e6"/><circle cx="220" cy="220" r="206" fill="none" stroke="#17663a" stroke-width="7"/>
 <circle cx="220" cy="220" r="112" fill="#fff"/><circle cx="220" cy="220" r="112" fill="none" stroke="#ecd9ac" stroke-width="3"/>
@@ -68,7 +70,7 @@ header{align-self:end;padding-bottom:4px}h1{font-size:clamp(26px,min(6vw,11vh),8
 <ellipse cx="200" cy="194" rx="176" ry="158" fill="url(#iron)"/><ellipse cx="200" cy="196" rx="158" ry="140" fill="#17110e"/><ellipse cx="200" cy="199" rx="156" ry="136" fill="url(#oil)"/>
 <path d="M66 150Q90 92 150 76" fill="none" stroke="#fff3b8" stroke-width="7" stroke-linecap="round" opacity=".7"/><g id="bubs"></g><g id="meat"></g>
 <g id="steam" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"><path d="M130 96q-12-14 0-27t0-26"/><path d="M202 90q-12-14 0-27t0-26"/><path d="M274 96q-12-14 0-27t0-26"/></g></g>
-<text id="ft" x="200" y="80" text-anchor="middle">0.00</text></svg><p id="fm"></p></div>
+<text id="ft" x="200" y="80" text-anchor="middle">0.00</text></svg><p id="fm"></p></div></div>
 <div class="act"><button id="go">시작</button></div>
 <footer><button id="mode">카츠 튀기기 게임 하기</button><button id="snd" class="lnk" aria-pressed="true">소리 켜짐</button></footer>
 </main>
