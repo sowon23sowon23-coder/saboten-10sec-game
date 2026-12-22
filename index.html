@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>사보텐데이 10초 맞추기</title>
+<meta name="claude:search" content="손님이 휴대폰으로 하는 10초 맞추기 스톱워치 게임입니다. 메인메뉴를 주문한 손님이 참여합니다. 테이블 번호를 입력하고, 시작을 눌러 정확히 10.00초에 멈추면 되고, 기록과 관계없이 히레미니카츠 2P 증정 화면이 나오며 직원이 확인 버튼을 누릅니다. 위쪽에 사보텐데이 배너가 있고, 황금색 배경의 접시 둘레에서 돈카츠 열 조각이 1초마다 하나씩 튀겨집니다. 타이밍 게임, 스톱워치 챌린지, 매장 이벤트.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light;--gold:#ffbd35;--ink:#3b1a08;--green:#17663a;--cream:#fff8e6;--red:#c8001a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:var(--gold);color:var(--ink);font:500 17px/1.5 "Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all;-webkit-user-select:none;user-select:none}
+h1,h2{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.08;margin:0}
+p{margin:0}
+button{font:700 16px "Noto Sans KR",sans-serif;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#bar{flex:none;padding-top:env(safe-area-inset-top);background:linear-gradient(90deg,#f3ebe5 50%,#ece3dd 50%)}
+#bar img{display:block;margin:auto;width:min(100%,60vh,640px);height:auto;-webkit-mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000);mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000)}
+main{flex:1 0 auto;width:100%;display:grid;grid-template-rows:auto 1fr auto auto;justify-items:center;gap:10px;padding:14px 16px max(8px,env(safe-area-inset-bottom));text-align:center}
+h1{font-size:clamp(34px,7vmin,64px)}
+.sub{font-size:clamp(16px,2.6vmin,22px);font-weight:700;margin-top:6px}
+#dish{width:min(92vw,40vh,680px);align-self:center;display:block}
+.k{transition:filter .25s}
+.k .c{fill:#ffe9b5;stroke:#e9c77d;transition:fill .3s,stroke .3s}
+.k .d{fill:#e9c77d;transition:fill .3s}
+.k.on .c{fill:#c96a14;stroke:#8a3f08}.k.on .d{fill:#f3a83c}
+#time{font:900 74px "Noto Sans KR",sans-serif;fill:var(--ink);font-variant-numeric:tabular-nums}
+#msg{font:700 19px "Noto Sans KR",sans-serif;fill:var(--ink)}
+.act{width:min(100%,520px)}
+#go{width:100%;min-height:clamp(76px,12vh,120px);border:0;border-radius:28px;background:var(--green);color:#fff;font:400 clamp(32px,6vmin,52px)/1 "Black Han Sans","Noto Sans KR",sans-serif;box-shadow:0 8px 0 #0b3f22}
+#go:active{transform:translateY(6px);box-shadow:0 2px 0 #0b3f22}
+#go.stop{background:var(--red);box-shadow:0 8px 0 #7a0010}
+footer{width:100%;max-width:900px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 8px;margin-top:4px}
+.lnk{background:none;border:0;min-height:44px;padding:0 12px;text-decoration:underline;text-underline-offset:4px}
+@media(min-width:900px) and (orientation:landscape){
+main{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:1fr auto auto;column-gap:4vw;padding:24px 5vw 12px;max-width:1400px;margin:auto}
+header{align-self:end;text-align:left;width:100%;padding-bottom:20px}h1{font-size:clamp(48px,6.4vw,92px)}
+#dish{grid-column:2;grid-row:1/3;width:min(100%,62vh)}.act{grid-column:1;grid-row:2;justify-self:start;padding-bottom:8vh}footer{grid-column:1/3}}
+</style>
+<div id="bar"><img src="banner.png" width="537" height="180" alt="사보텐데이, 매달 10일. Saboten"></div>
+<main>
+<header><h1>10초를 맞춰라!</h1><p class="sub">참여만 해도 히레미니카츠 2P 증정<br>메인메뉴 주문 시 참여 가능</p></header>
+<svg id="dish" viewBox="0 0 440 440" role="img" aria-label="돈카츠 열 조각이 둘러싼 접시 위의 초시계">
+<ellipse cx="228" cy="236" rx="204" ry="202" fill="#dc8f14"/>
+<circle cx="220" cy="220" r="206" fill="#fff8e6"/><circle cx="220" cy="220" r="206" fill="none" stroke="#17663a" stroke-width="7"/>
+<circle cx="220" cy="220" r="112" fill="#fff"/><circle cx="220" cy="220" r="112" fill="none" stroke="#ecd9ac" stroke-width="3"/>
+<g id="ring"></g>
+<text id="time" x="220" y="238" text-anchor="middle">0.00</text>
+<text id="msg" x="220" y="274" text-anchor="middle">목표는 10.00초</text>
+</svg>
+<div class="act"><button id="go">시작</button></div>
+<footer><button id="tb" class="lnk" hidden></button><button id="mine" class="lnk" hidden>내 증정 화면 보기</button><button id="snd" class="lnk" aria-pressed="true">소리 켜짐</button></footer>
+</main>
+
+<style>
+dialog{border:0;padding:0;color:var(--ink);background:var(--cream);border-radius:28px;width:min(92vw,600px);max-height:94vh;overflow:auto;text-align:center}
+dialog::backdrop{background:#3b1a08cc}
+#res>div,#res>.gift{padding:clamp(20px,4vmin,40px)}
+#res>div:first-child{background:#fff}#res img{display:block;width:min(62%,280px);height:auto;margin:0 auto 18px}
+#rt{font-size:clamp(28px,6vmin,46px)}
+#rv{font-weight:900;font-size:clamp(60px,14vmin,104px);line-height:1.1;font-variant-numeric:tabular-nums}
+#rd{font-weight:700;font-size:19px}
+#res .gift{background:var(--green);color:#fff;padding:20px 24px 26px}
+.gift svg{width:min(44%,240px);display:block;margin:0 auto 6px}
+.gift h2{font-size:clamp(28px,5.6vmin,42px)}
+.gift p{margin:8px 0 18px}
+.gift button,.main{width:100%;min-height:60px;border:0;border-radius:18px;background:var(--gold);color:var(--ink);font-size:20px;font-weight:900}
+.gift button:disabled{opacity:.55}
+#gtb{display:inline-block;background:#fff;color:var(--ink);border-radius:14px;padding:2px 20px;margin-bottom:10px;font-size:clamp(28px,7vmin,40px);font-weight:900}
+#ask form{padding:28px 24px;background:#fff}#ask h2{font-size:30px}#ask p{margin:8px 0 16px}
+#no{width:100%;height:76px;border:3px solid var(--ink);border-radius:18px;background:#fff;color:var(--ink);font:900 40px "Noto Sans KR",sans-serif;text-align:center}
+#err{color:var(--red);font-weight:700;min-height:26px}
+#ask button{width:100%;min-height:60px;border:0;border-radius:18px;background:var(--green);color:#fff;font-size:20px;font-weight:900}
+@media(max-height:700px){#res>div{padding:14px 20px}#res img{width:46%;margin-bottom:10px}#rt{font-size:24px}#rv{font-size:56px}.gift svg{display:none}.gift p{margin:6px 0 12px}#gtb{margin:0 0 8px}}
+#when{font-weight:700;font-variant-numeric:tabular-nums}
+.gift .again{background:none;color:#fff;min-height:48px;font-size:16px;text-decoration:underline;text-underline-offset:4px;margin-top:6px}
+.gift.used{background:#5b5048!important}.used #two{opacity:.35}
+</style>
+<dialog id="res" aria-labelledby="rt"><div><img src="logo.png" alt="Saboten"><h2 id="rt"></h2><p id="rv"></p><p id="rd"></p></div>
+<div class="gift" id="gift"><svg viewBox="0 0 240 104" aria-hidden="true"><ellipse cx="120" cy="80" rx="112" ry="22" fill="#0b3f22"/><ellipse cx="120" cy="72" rx="112" ry="24" fill="#fff8e6"/><g id="two"></g></svg>
+<p id="gtb"></p><h2 id="gt">히레미니카츠 2P 증정!</h2><p id="gp"><span id="gm"></span><br><span id="when"></span></p><button id="use">직원 확인</button><button id="next" class="again">한 번 더 하기</button></div></dialog>
+
+<dialog id="ask" aria-labelledby="at"><form id="af" novalidate><h2 id="at">테이블 번호 입력</h2><p>메인메뉴 주문 시 참여 가능</p>
+<input id="no" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="테이블 번호" aria-describedby="err"><p id="err" role="alert"></p><button>입력 완료</button></form></dialog>
+
+<script>{
+const $=i=>document.getElementById(i);
+const dots=[[-17,-8],[-6,-15],[8,-11],[18,-3],[-22,5],[-9,2],[4,4],[14,10],[-12,14],[2,17]];
+const katsu=(x,y,r,on)=>`<g class="k${on?' on':''}" transform="translate(${x} ${y}) rotate(${r})"><path class="c" stroke-width="4" stroke-linejoin="round" d="M-31-6Q-32-20-19-22Q-10-29 1-25Q14-29 22-20Q34-15 32-2Q35 12 23 19Q14 28 1 25Q-12 29-20 21Q-34 14-31-6Z"/>${dots.map(d=>`<ellipse class="d" cx="${d[0]}" cy="${d[1]}" rx="3.4" ry="2.2" transform="rotate(${d[0]*9} ${d[0]} ${d[1]})"/>`).join('')}</g>`;
+$('ring').innerHTML=Array.from({length:10},(_,i)=>{const a=(i+1)*Math.PI/5;return katsu(220+159*Math.sin(a),220-159*Math.cos(a),i*47)}).join('');
+$('two').innerHTML=katsu(86,48,-8,1)+katsu(152,48,20,1);
+const ks=[...$('ring').children];
+
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const day=()=>{const d=new Date;return[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')};
+const fmt=c=>(c/100).toFixed(2);
+const two=n=>String(n).padStart(2,'0');
+let sound=store.get('saboten10-sound')!==false,my=store.get('saboten10-my');
+const mine=()=>my&&my.day===day()?my:null;
+const saved=store.get('saboten10-table');let table=saved&&saved.day===day()?saved.no:null;
+const save=()=>store.set('saboten10-my',my);
+
+let ac;
+const beep=(f,at=0,len=.12)=>{if(!sound)return;try{ac??=new AudioContext;ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)}catch{}};
+
+let running=false,t0=0,raf=0;
+const LIMIT=20000;
+const ready=()=>{$('time').textContent='0.00';$('msg').textContent='목표는 10.00초';ks.forEach(k=>k.classList.remove('on'));$('go').textContent='시작';$('go').classList.remove('stop');$('mine').hidden=!mine();$('tb').hidden=!table||!!mine()?.used;$('tb').textContent=`${table}번 테이블 변경`;$('tb').disabled=false;$('snd').disabled=$('mine').disabled=false};
+const tick=()=>{if(!running)return;const ms=Math.max(0,performance.now()-t0);
+  if(ms>=LIMIT)return stop(t0+LIMIT);
+  $('time').textContent=fmt(Math.floor(ms/10));$('msg').textContent='10.00초에 멈추세요';
+  ks.forEach((k,i)=>k.classList.toggle('on',ms>=(i+1)*1000));
+  raf=requestAnimationFrame(tick)};
+const start=t=>{running=true;t0=t;$('go').textContent='멈춰!';$('go').classList.add('stop');$('snd').disabled=$('mine').disabled=$('tb').disabled=true;beep(660);tick()};
+const stop=t=>{running=false;cancelAnimationFrame(raf);
+  const c=Math.floor((t-t0)/10+1e-6),a=Math.abs(c-1000);
+  $('time').textContent=fmt(c);$('msg').textContent='';ks.forEach((k,i)=>k.classList.toggle('on',c>=(i+1)*100));
+  my=mine()||{day:day(),used:null};my.c=c;if(!my.used)my.table=table;save();show();
+  (a===0?[523,659,784,1047]:[523,784]).forEach((f,i)=>beep(f,i*.13,.25))};
+let sure=false,lock=0,clock=0;
+const now=()=>{const d=new Date;$('when').textContent=my.used?`${my.used} 확인`:`${d.getMonth()+1}월 ${d.getDate()}일 ${two(d.getHours())}:${two(d.getMinutes())}:${two(d.getSeconds())}`};
+const gift=()=>{const u=!!my.used;sure=false;$('gift').classList.toggle('used',u);
+  $('gt').textContent=u?'증정 완료':'히레미니카츠 2P 증정!';$('gm').innerHTML=u?'히레미니카츠 2P를 받으셨습니다':'메인메뉴 주문 고객 증정<br>이 화면을 직원에게 보여 주세요';
+  $('gtb').textContent=`${my.table??table??'-'}번 테이블`;$('use').hidden=u;$('use').textContent='직원 확인';now()};
+const show=()=>{const c=my.c,d=c-1000,a=Math.abs(d);
+  $('rt').textContent=a===0?'완벽한 10초!':a<=10?'정말 아까워요!':a<=50?'감이 좋으시네요!':a<=150?'꽤 가까웠어요!':'참여해 주셔서 감사합니다!';
+  $('rv').textContent=fmt(c)+'초';
+  $('rd').textContent=a===0?'정확히 맞히셨습니다':`10초보다 ${fmt(a)}초 ${d<0?'빨랐어요':'늦었어요'}`;
+  gift();lock=performance.now()+1000;clearInterval(clock);clock=setInterval(now,1000);$('res').showModal()};
+const ask=()=>{$('no').value=table||'';$('err').textContent='';$('ask').showModal();$('no').focus()};
+const press=t=>{if($('res').open||$('ask').open)return;if(!running&&!table)ask();else if(!running)start(t);else if(t-t0>400)stop(t)};
+$('go').addEventListener('pointerdown',e=>{if(e.button===0){e.preventDefault();press(e.timeStamp)}});
+$('go').addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();press(e.timeStamp)}});
+$('go').addEventListener('click',e=>{if(e.detail===0&&!e.pointerType)press(e.timeStamp)});
+$('go').addEventListener('contextmenu',e=>e.preventDefault());
+$('go').addEventListener('pointerup',()=>{try{ac?.resume()}catch{}});
+$('next').onclick=()=>{if(performance.now()>lock)$('res').close()};
+$('use').onclick=()=>{if(performance.now()<lock)return;
+  if(!sure){sure=true;$('use').textContent='직원이 한 번 더 눌러 주세요';return}
+  const d=new Date;my.used=`${d.getMonth()+1}월 ${d.getDate()}일 ${two(d.getHours())}:${two(d.getMinutes())}`;save();gift()};
+$('tb').onclick=ask;
+$('af').onsubmit=e=>{e.preventDefault();const v=$('no').value.trim();
+  if(!/^[0-9]{1,3}$/.test(v)||!+v){$('err').textContent='숫자로 입력해 주세요 (예: 12)';$('no').focus();return}
+  table=+v;store.set('saboten10-table',{day:day(),no:table});if(mine()&&!my.used){my.table=table;save()}$('ask').close();ready()};
+$('mine').onclick=()=>{if(mine())show();else ready()};
+$('res').addEventListener('close',()=>{clearInterval(clock);ready();$('go').focus({preventScroll:true})});
+const label=()=>{$('snd').textContent=sound?'소리 켜짐':'소리 꺼짐';$('snd').setAttribute('aria-pressed',sound)};
+$('snd').onclick=()=>{sound=!sound;store.set('saboten10-sound',sound);label()};
+label();
+ready();
+}</script>
+</body></html>
