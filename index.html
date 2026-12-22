@@ -52,7 +52,7 @@ header{align-self:end;text-align:left;width:100%;padding-bottom:20px}h1{font-siz
 <text id="msg" x="220" y="274" text-anchor="middle">목표는 10.00초</text>
 </svg>
 <div class="act"><button id="go">시작</button></div>
-<footer><button id="mine" class="lnk" hidden>내 증정 화면 보기</button><button id="snd" class="lnk" aria-pressed="true">소리 켜짐</button></footer>
+<footer><button id="snd" class="lnk" aria-pressed="true">소리 켜짐</button></footer>
 </main>
 
 <style>
@@ -85,33 +85,30 @@ $('two').innerHTML=katsu(86,48,-8,1)+katsu(152,48,20,1);
 const ks=[...$('ring').children];
 
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-const day=()=>{const d=new Date;return[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')};
 const fmt=c=>(c/100).toFixed(2);
 const two=n=>String(n).padStart(2,'0');
-let sound=store.get('saboten10-sound')!==false,my=store.get('saboten10-my');
-const mine=()=>my&&my.day===day()?my:null;
-const save=()=>store.set('saboten10-my',my);
+let sound=store.get('saboten10-sound')!==false;
 
 let ac;
 const beep=(f,at=0,len=.12)=>{if(!sound)return;try{ac??=new AudioContext;ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)}catch{}};
 
 let running=false,t0=0,raf=0;
 const LIMIT=20000;
-const ready=()=>{$('time').textContent='0.00';$('msg').textContent='목표는 10.00초';ks.forEach(k=>k.classList.remove('on'));$('go').textContent='시작';$('go').classList.remove('stop');$('mine').hidden=!mine();false;$('snd').disabled=$('mine').disabled=false};
+const ready=()=>{$('time').textContent='0.00';$('msg').textContent='목표는 10.00초';ks.forEach(k=>k.classList.remove('on'));$('go').textContent='시작';$('go').classList.remove('stop');false;$('snd').disabled=false};
 const tick=()=>{if(!running)return;const ms=Math.max(0,performance.now()-t0);
   if(ms>=LIMIT)return stop(t0+LIMIT);
   $('time').textContent=fmt(Math.floor(ms/10));$('msg').textContent='10.00초에 멈추세요';
   ks.forEach((k,i)=>k.classList.toggle('on',ms>=(i+1)*1000));
   raf=requestAnimationFrame(tick)};
-const start=t=>{running=true;t0=t;$('go').textContent='멈춰!';$('go').classList.add('stop');$('snd').disabled=$('mine').disabled=true;beep(660);tick()};
+const start=t=>{running=true;t0=t;$('go').textContent='멈춰!';$('go').classList.add('stop');$('snd').disabled=true;beep(660);tick()};
 const stop=t=>{running=false;cancelAnimationFrame(raf);
   const c=Math.floor((t-t0)/10+1e-6),a=Math.abs(c-1000);
   $('time').textContent=fmt(c);$('msg').textContent='';ks.forEach((k,i)=>k.classList.toggle('on',c>=(i+1)*100));
-  my={day:day(),c};save();show();
+  show(c);
   (a===0?[523,659,784,1047]:[523,784]).forEach((f,i)=>beep(f,i*.13,.25))};
 let lock=0,clock=0;
 const now=()=>{const d=new Date;$('when').textContent=`${d.getMonth()+1}월 ${d.getDate()}일 ${two(d.getHours())}:${two(d.getMinutes())}:${two(d.getSeconds())}`};
-const show=()=>{const c=my.c,d=c-1000,a=Math.abs(d);
+const show=c=>{const d=c-1000,a=Math.abs(d);
   $('rt').textContent=a===0?'완벽한 10초!':a<=10?'정말 아까워요!':a<=50?'감이 좋으시네요!':a<=150?'꽤 가까웠어요!':'참여해 주셔서 감사합니다!';
   $('rv').textContent=fmt(c)+'초';
   $('rd').textContent=a===0?'정확히 맞히셨습니다':`10초보다 ${fmt(a)}초 ${d<0?'빨랐어요':'늦었어요'}`;
@@ -123,7 +120,6 @@ $('go').addEventListener('click',e=>{if(e.detail===0&&!e.pointerType)press(e.tim
 $('go').addEventListener('contextmenu',e=>e.preventDefault());
 $('go').addEventListener('pointerup',()=>{try{ac?.resume()}catch{}});
 $('next').onclick=()=>{if(performance.now()>lock)$('res').close()};
-$('mine').onclick=()=>{if(mine())show();else ready()};
 $('res').addEventListener('close',()=>{clearInterval(clock);ready();$('go').focus({preventScroll:true})});
 const label=()=>{$('snd').textContent=sound?'소리 켜짐':'소리 꺼짐';$('snd').setAttribute('aria-pressed',sound)};
 $('snd').onclick=()=>{sound=!sound;store.set('saboten10-sound',sound);label()};
