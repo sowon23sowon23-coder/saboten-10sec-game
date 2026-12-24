@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>사보텐데이 10초 맞추기</title>
-<meta name="claude:search" content="손님이 휴대폰으로 하는 카츠 튀기기 10초 맞추기 게임입니다. 시작을 누르면 기름 냄비 속 히레카츠가 익기 시작하고, 정확히 10.00초에 멈추면 황금빛으로 완성됩니다. 메인메뉴를 주문한 손님이 참여하며, 기록과 관계없이 굴카츠 2P 증정 화면이 나옵니다. 위쪽에 사보텐데이 배너가 있고 배경은 황금색입니다. 타이밍 게임, 스톱워치 챌린지, 매장 이벤트.">
+<meta name="claude:search" content="손님이 휴대폰으로 하는 카츠 튀기기 10초 맞추기 게임입니다. 시작을 누르면 기름 냄비 속 굴카츠 두 개가 익기 시작하고, 정확히 10.00초에 멈추면 황금빛으로 완성됩니다. 메인메뉴를 주문한 손님이 참여하며, 기록과 관계없이 굴카츠 2P 증정 화면이 나옵니다. 위쪽에 사보텐데이 배너가 있고 배경은 황금색입니다. 타이밍 게임, 스톱워치 챌린지, 매장 이벤트.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@500;700;900&display=swap">
 <style>
 :root{color-scheme:light;--gold:#ffbd35;--ink:#3b1a08;--green:#17663a;--cream:#fff8e6;--red:#c8001a}
@@ -33,7 +33,6 @@ h1{font-size:clamp(28px,min(10vw,5.6vh),64px)}
 .cook .bb{animation:bub .7s ease-in-out infinite alternate}.cook .bb:nth-child(2){animation-delay:-.25s}.cook .bb:nth-child(3){animation-delay:-.5s;animation-duration:.55s}
 @keyframes bub{from{opacity:.15}to{opacity:1}}
 #snd:disabled{opacity:.45}
-.k.on .c{fill:#c96a14;stroke:#8a3f08}.k.on .d{fill:#f3a83c}
 .act{width:min(100%,560px);padding-bottom:8px}
 #go{width:100%;height:clamp(64px,13vh,124px);border:0;border-radius:28px;background:var(--green);color:#fff;font:400 clamp(30px,min(10vw,6vh),54px)/1 "Black Han Sans","Noto Sans KR",sans-serif;box-shadow:0 8px 0 #0b3f22}
 #go:active{transform:translateY(6px);box-shadow:0 2px 0 #0b3f22}
@@ -45,12 +44,12 @@ footer{font-size:15px}
 main{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:minmax(0,1fr) auto auto;column-gap:4vw;max-width:1300px;margin:auto}
 header{align-self:end;padding-bottom:4px}h1{font-size:clamp(26px,min(6vw,11vh),84px)}.sub{font-size:clamp(14px,min(2.2vw,3.6vh),24px)}
 #stage{grid-column:2;grid-row:1/4}.act,footer{grid-column:1}#go{height:clamp(60px,17vh,124px)}}
-@media(orientation:landscape) and (max-height:480px){#res[open]{display:grid;grid-template-columns:1fr 1fr;width:min(94vw,760px)}#res>div{align-content:center}.gift svg{display:none}}
+@media(orientation:landscape) and (max-height:900px){#res[open]{display:grid;grid-template-columns:1fr 1fr;width:min(94vw,760px)}#res>div{align-content:center}}
 </style>
 <div id="bar"><img src="banner.png" width="537" height="180" alt="사보텐데이, 매달 10일. Saboten"></div>
 <main>
 <header><h1>10초를 맞춰라!</h1><p class="sub">참여만 해도 굴카츠 2P 증정<br>메인메뉴 주문 시 참여 가능</p></header>
-<div id="stage"><div id="pot"><svg viewBox="0 0 400 440" role="img" aria-label="기름 냄비 속에서 튀겨지는 히레카츠와 초시계">
+<div id="stage"><div id="pot"><svg viewBox="0 0 400 440" role="img" aria-label="기름 냄비 속에서 튀겨지는 굴카츠 두 개와 초시계">
 <defs><radialGradient id="oil" cx=".42" cy=".36" r=".7"><stop offset="0" stop-color="#ffd75e"/><stop offset=".7" stop-color="#eda21f"/><stop offset="1" stop-color="#bd6d0c"/></radialGradient><linearGradient id="iron" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b625c"/><stop offset=".5" stop-color="#37302c"/><stop offset="1" stop-color="#1d1816"/></linearGradient></defs>
 <g transform="translate(0 66)"><g id="rays" fill="#ffdc7d"></g><ellipse cx="210" cy="212" rx="180" ry="158" fill="#d98c12"/>
 <rect x="8" y="160" width="60" height="62" rx="20" fill="none" stroke="#2a2421" stroke-width="15"/><rect x="332" y="160" width="60" height="62" rx="20" fill="none" stroke="#1d1816" stroke-width="15"/>
@@ -71,25 +70,26 @@ dialog::backdrop{background:#3b1a08cc}
 #rv{font-weight:900;font-size:clamp(60px,14vmin,104px);line-height:1.1;font-variant-numeric:tabular-nums}
 #rd{font-weight:700;font-size:19px}
 #res .gift{background:var(--green);color:#fff;padding:20px 24px 26px}
-.gift svg{width:min(44%,240px);display:block;margin:0 auto 6px}
+#gift img{display:block;width:min(74%,270px,38vh);height:auto;margin:0 auto 6px}
+.gift .al{background:#fff8e6;color:var(--ink);border-radius:14px;padding:8px 12px;font-weight:700;font-size:16px;line-height:1.35}
 .gift h2{font-size:clamp(28px,5.6vmin,42px)}
 .gift p{margin:8px 0 18px}
 .gift button,.main{width:100%;min-height:60px;border:0;border-radius:18px;background:var(--gold);color:var(--ink);font-size:20px;font-weight:900}
 .gift button:disabled{opacity:.55}
 @media(max-width:400px){#rt{font-size:min(6.4vw,26px)}.gift h2{font-size:min(7.4vw,30px)}#res .gift{padding:16px 18px 22px}}
-@media(max-height:520px){.gift svg{display:none}}
 @media(max-height:700px){#res>div{padding:14px 20px}#res img{width:46%;margin-bottom:10px}#rt{font-size:min(6.4vw,24px)}#rv{font-size:56px}.gift p{margin:6px 0 12px}}
 #when{font-weight:700;font-variant-numeric:tabular-nums}
+@media(max-height:700px){#res .gift{padding:10px 18px 16px}#gift img{width:min(60%,32vh);margin-bottom:4px}.gift p{margin:4px 0 8px;font-size:15px;line-height:1.4}.gift .al{padding:6px 10px;font-size:15px}.gift button{min-height:52px}}
+@media(max-height:600px){#res>div:first-child{padding:10px 18px}#res>div:first-child img{width:34%;margin-bottom:6px}#rt{font-size:20px}#rv{font-size:42px}#rd{font-size:16px}#gift img{width:26vh}.gift h2{font-size:24px}}
+@media(max-height:500px) and (orientation:portrait){#res>div:first-child img{display:none}#gift img{width:20vh}.gift p,.gift .al{font-size:14px;margin:2px 0 6px}.gift button{min-height:44px}}
+@media(max-height:480px) and (orientation:landscape){#gift img{width:24vh;margin-bottom:0}.gift p{margin:2px 0 6px;font-size:14px;line-height:1.35}.gift .al{font-size:14px}.gift h2{font-size:22px}.gift button{min-height:44px}}
 </style>
 <dialog id="res" aria-labelledby="rt"><div><img src="logo.png" alt="Saboten"><h2 id="rt"></h2><p id="rv"></p><p id="rd"></p></div>
-<div class="gift" id="gift"><svg viewBox="0 0 240 104" aria-hidden="true"><ellipse cx="120" cy="80" rx="112" ry="22" fill="#0b3f22"/><ellipse cx="120" cy="72" rx="112" ry="24" fill="#fff8e6"/><g id="two"></g></svg>
-<h2 id="gt">굴카츠 2P 증정!</h2><p id="gp">메인메뉴 주문 고객 증정<br>이 화면을 직원에게 보여 주세요<br><span id="when"></span></p><button id="next">한 번 더 하기</button></div></dialog>
+<div class="gift" id="gift"><img src="oyster.webp" width="805" height="529" alt="접시에 담긴 굴카츠 2P">
+<h2 id="gt">굴카츠 2P 증정!</h2><p id="gp">메인메뉴 주문 고객 증정<br>이 화면을 직원에게 보여 주세요<br><span id="when"></span></p><p class="al">굴 알레르기가 있으시면<br>직원에게 말씀해 주세요</p><button id="next">한 번 더 하기</button></div></dialog>
 
 <script>{
 const $=i=>document.getElementById(i);
-const dots=[[-17,-8],[-6,-15],[8,-11],[18,-3],[-22,5],[-9,2],[4,4],[14,10],[-12,14],[2,17]];
-const katsu=(x,y,r,on)=>`<g class="k${on?' on':''}" transform="translate(${x} ${y}) rotate(${r})"><path class="c" stroke-width="4" stroke-linejoin="round" d="M-31-6Q-32-20-19-22Q-10-29 1-25Q14-29 22-20Q34-15 32-2Q35 12 23 19Q14 28 1 25Q-12 29-20 21Q-34 14-31-6Z"/>${dots.map(d=>`<ellipse class="d" cx="${d[0]}" cy="${d[1]}" rx="3.4" ry="2.2" transform="rotate(${d[0]*9} ${d[0]} ${d[1]})"/>`).join('')}</g>`;
-$('two').innerHTML=katsu(86,48,-8,1)+katsu(152,48,20,1);
 
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const fmt=c=>(c/100).toFixed(2);
@@ -97,15 +97,15 @@ const two=n=>String(n).padStart(2,'0');
 let sound=store.get('saboten10-sound')!==false;
 
 // 카츠 튀기기: 생것, 황금빛, 진한 갈색 세 장을 겹쳐 투명도로 익힘
-const BODY='M88 196Q82 140 132 118Q176 92 232 104Q296 104 314 152Q332 198 304 240Q272 280 212 280Q152 288 114 258Q92 236 88 196Z';
+const BODY='M-8-84Q22-88 34-58Q52-30 48 6Q50 44 30 68Q8 88-18 78Q-44 66-48 30Q-54-4-40-36Q-30-78-8-84Z',OY=[[146,194,17],[254,196,11]]; // 굴카츠 두 개의 x, y, 기울기
 const LOOK=[['d9b877','fff3d2','edd6a0','c9a563'],['a8500c','ffcf6b','d98422','8f420a'],['5a290c','b56e30','8a4a1c','4a2009']];
 let layers=null;
 const cookKatsu=()=>{let sd=99;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
   const mix=(a,b,t)=>'rgb('+[0,2,4].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-t)+parseInt(b.substr(i,2),16)*t))+')';
-  const cr=Array.from({length:950},()=>{const a=rnd()*6.283,r=Math.sqrt(rnd()),x=202+118*r*Math.cos(a),y=192+94*r*Math.sin(a),l=Math.max(0,Math.min(1,.5-((x-202)/118*.28+(y-192)/94*.42)+(rnd()-.5)*.75)),z=3+rnd()*5.5,q=rnd()*6.3;
+  const cr=Array.from({length:1000},()=>{const a=rnd()*6.283,r=Math.sqrt(rnd()),[ox,oy,ot]=OY[sd%2],lx=52*r*Math.cos(a),ly=88*r*Math.sin(a),co=Math.cos(ot*Math.PI/180),si=Math.sin(ot*Math.PI/180),x=ox+lx*co-ly*si,y=oy+lx*si+ly*co,l=Math.max(0,Math.min(1,.5-(lx/52*.34+ly/88*.36)+(rnd()-.5)*.75)),z=3+rnd()*5.5,q=rnd()*6.3;
     return{l,p:[0,1.5,2.7,4.3].map(d=>[x+Math.cos(q+d)*z*(.6+rnd()*.7),y+Math.sin(q+d)*z*(.45+rnd()*.6)])}});
-  const P=new Path2D(BODY);
-  $('meat').innerHTML=`<path d="${BODY}" transform="translate(7 12)" fill="#a85f0a" opacity=".6"/>`+LOOK.map(([lo,hi,b,e])=>{
+  const P=new Path2D();OY.forEach(o=>P.addPath(new Path2D(BODY),new DOMMatrix().translate(o[0],o[1]).rotate(o[2])));
+  $('meat').innerHTML=OY.map(o=>`<path d="${BODY}" transform="translate(${o[0]+7} ${o[1]+12}) rotate(${o[2]})" fill="#a85f0a" opacity=".6"/>`).join("")+LOOK.map(([lo,hi,b,e])=>{
     const cv=document.createElement('canvas');cv.width=650;cv.height=525;const g=cv.getContext('2d');g.scale(2.5,2.5);g.translate(-72,-88);
     g.fillStyle='#'+b;g.strokeStyle='#'+e;g.lineWidth=7;g.lineJoin='round';g.fill(P);g.stroke(P);g.clip(P);
     for(const c of cr){g.fillStyle=mix(lo,hi,c.l);g.beginPath();c.p.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.fill()}
