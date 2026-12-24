@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>사보텐데이 10초 맞추기</title>
-<meta name="claude:search" content="손님이 휴대폰으로 하는 카츠 튀기기 10초 맞추기 게임입니다. 시작을 누르면 기름 냄비 속 히레카츠가 익기 시작하고, 정확히 10.00초에 멈추면 황금빛으로 완성됩니다. 메인메뉴를 주문한 손님이 참여하며, 기록과 관계없이 히레미니카츠 2P 증정 화면이 나옵니다. 위쪽에 사보텐데이 배너가 있고 배경은 황금색입니다. 타이밍 게임, 스톱워치 챌린지, 매장 이벤트.">
+<meta name="claude:search" content="손님이 휴대폰으로 하는 카츠 튀기기 10초 맞추기 게임입니다. 시작을 누르면 기름 냄비 속 히레카츠가 익기 시작하고, 정확히 10.00초에 멈추면 황금빛으로 완성됩니다. 메인메뉴를 주문한 손님이 참여하며, 기록과 관계없이 굴카츠 2P 증정 화면이 나옵니다. 위쪽에 사보텐데이 배너가 있고 배경은 황금색입니다. 타이밍 게임, 스톱워치 챌린지, 매장 이벤트.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@500;700;900&display=swap">
 <style>
 :root{color-scheme:light;--gold:#ffbd35;--ink:#3b1a08;--green:#17663a;--cream:#fff8e6;--red:#c8001a}
@@ -49,7 +49,7 @@ header{align-self:end;padding-bottom:4px}h1{font-size:clamp(26px,min(6vw,11vh),8
 </style>
 <div id="bar"><img src="banner.png" width="537" height="180" alt="사보텐데이, 매달 10일. Saboten"></div>
 <main>
-<header><h1>10초를 맞춰라!</h1><p class="sub">참여만 해도 히레미니카츠 2P 증정<br>메인메뉴 주문 시 참여 가능</p></header>
+<header><h1>10초를 맞춰라!</h1><p class="sub">참여만 해도 굴카츠 2P 증정<br>메인메뉴 주문 시 참여 가능</p></header>
 <div id="stage"><div id="pot"><svg viewBox="0 0 400 440" role="img" aria-label="기름 냄비 속에서 튀겨지는 히레카츠와 초시계">
 <defs><radialGradient id="oil" cx=".42" cy=".36" r=".7"><stop offset="0" stop-color="#ffd75e"/><stop offset=".7" stop-color="#eda21f"/><stop offset="1" stop-color="#bd6d0c"/></radialGradient><linearGradient id="iron" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b625c"/><stop offset=".5" stop-color="#37302c"/><stop offset="1" stop-color="#1d1816"/></linearGradient></defs>
 <g transform="translate(0 66)"><g id="rays" fill="#ffdc7d"></g><ellipse cx="210" cy="212" rx="180" ry="158" fill="#d98c12"/>
@@ -83,7 +83,7 @@ dialog::backdrop{background:#3b1a08cc}
 </style>
 <dialog id="res" aria-labelledby="rt"><div><img src="logo.png" alt="Saboten"><h2 id="rt"></h2><p id="rv"></p><p id="rd"></p></div>
 <div class="gift" id="gift"><svg viewBox="0 0 240 104" aria-hidden="true"><ellipse cx="120" cy="80" rx="112" ry="22" fill="#0b3f22"/><ellipse cx="120" cy="72" rx="112" ry="24" fill="#fff8e6"/><g id="two"></g></svg>
-<h2 id="gt">히레미니카츠 2P 증정!</h2><p id="gp">메인메뉴 주문 고객 증정<br>이 화면을 직원에게 보여 주세요<br><span id="when"></span></p><button id="next">한 번 더 하기</button></div></dialog>
+<h2 id="gt">굴카츠 2P 증정!</h2><p id="gp">메인메뉴 주문 고객 증정<br>이 화면을 직원에게 보여 주세요<br><span id="when"></span></p><button id="next">한 번 더 하기</button></div></dialog>
 
 <script>{
 const $=i=>document.getElementById(i);
