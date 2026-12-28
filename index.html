@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>사보텐데이 10초 맞추기</title>
-<meta name="claude:search" content="손님이 휴대폰으로 하는 카츠 튀기기 10초 맞추기 게임입니다. 시작을 누르면 기름 냄비 속 굴카츠 두 개가 익기 시작하고, 정확히 10.00초에 멈추면 황금빛으로 완성됩니다. 메인메뉴를 주문한 손님이 참여하며, 기록과 관계없이 굴카츠 2P 증정 화면이 나옵니다. 위쪽에 사보텐데이 배너가 있고 배경은 황금색입니다. 타이밍 게임, 스톱워치 챌린지, 매장 이벤트.">
+<meta name="claude:search" content="손님이 휴대폰으로 하는 카츠 튀기기 10초 맞추기 게임입니다. 시작을 누르면 기름 냄비 속 굴카츠 두 개가 익기 시작하고, 정확히 10.00초에 멈추면 황금빛으로 완성됩니다. 메인메뉴를 주문한 손님이 참여하며, 기록과 관계없이 굴카츠 2P를 4,000원에서 2,000원으로 할인받아 구매할 수 있는 혜택 화면이 나옵니다. 위쪽에 사보텐데이 배너가 있고 배경은 황금색입니다. 타이밍 게임, 스톱워치 챌린지, 매장 이벤트.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@500;700;900&display=swap">
 <style>
 :root{color-scheme:light;--gold:#ffbd35;--ink:#3b1a08;--green:#17663a;--cream:#fff8e6;--red:#c8001a}
@@ -48,7 +48,7 @@ header{align-self:end;padding-bottom:4px}h1{font-size:clamp(26px,min(6vw,11vh),8
 </style>
 <div id="bar"><img src="banner.png" width="537" height="180" alt="사보텐데이, 매달 10일. Saboten"></div>
 <main>
-<header><h1>10초를 맞춰라!</h1><p class="sub">참여만 해도 굴카츠 2P 증정<br>메인메뉴 주문 시 참여 가능</p></header>
+<header><h1>10초를 맞춰라!</h1><p class="sub">참여만 해도 굴카츠 2P <s>4,000원</s> → 2,000원<br>메인메뉴 주문 시 참여 가능</p></header>
 <div id="stage"><div id="pot"><svg viewBox="0 0 400 440" role="img" aria-label="기름 냄비 속에서 튀겨지는 굴카츠 두 개와 초시계">
 <defs><radialGradient id="oil" cx=".42" cy=".36" r=".7"><stop offset="0" stop-color="#ffd75e"/><stop offset=".7" stop-color="#eda21f"/><stop offset="1" stop-color="#bd6d0c"/></radialGradient><linearGradient id="iron" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b625c"/><stop offset=".5" stop-color="#37302c"/><stop offset="1" stop-color="#1d1816"/></linearGradient></defs>
 <g transform="translate(0 66)"><g id="rays" fill="#ffdc7d"></g><ellipse cx="210" cy="212" rx="180" ry="158" fill="#d98c12"/>
@@ -71,6 +71,7 @@ dialog::backdrop{background:#3b1a08cc}
 #rd{font-weight:700;font-size:19px}
 #res .gift{background:var(--green);color:#fff;padding:20px 24px 26px}
 #gift img{display:block;width:min(74%,270px,38vh);height:auto;margin:0 auto 6px}
+.gift .pr{margin:0 0 4px;font-size:18px;line-height:1.2}.pr b{font-weight:900;font-size:1.8em;color:#ffcf4d;margin-left:4px}s{opacity:.75;font-weight:500}
 .gift .al{background:#fff8e6;color:var(--ink);border-radius:14px;padding:8px 12px;font-weight:700;font-size:16px;line-height:1.35}
 .gift h2{font-size:clamp(28px,5.6vmin,42px)}
 .gift p{margin:8px 0 18px}
@@ -79,14 +80,17 @@ dialog::backdrop{background:#3b1a08cc}
 @media(max-width:400px){#rt{font-size:min(6.4vw,26px)}.gift h2{font-size:min(7.4vw,30px)}#res .gift{padding:16px 18px 22px}}
 @media(max-height:700px){#res>div{padding:14px 20px}#res img{width:46%;margin-bottom:10px}#rt{font-size:min(6.4vw,24px)}#rv{font-size:56px}.gift p{margin:6px 0 12px}}
 #when{font-weight:700;font-variant-numeric:tabular-nums}
+@media(max-height:880px){#res>div:first-child{padding:16px 20px}#res>div:first-child img{width:48%;margin-bottom:10px}#rv{font-size:64px}#gift img{width:min(68%,27vh)}#res .gift{padding:14px 20px 18px}.gift p{margin:6px 0 12px}}
 @media(max-height:700px){#res .gift{padding:10px 18px 16px}#gift img{width:min(60%,32vh);margin-bottom:4px}.gift p{margin:4px 0 8px;font-size:15px;line-height:1.4}.gift .al{padding:6px 10px;font-size:15px}.gift button{min-height:52px}}
 @media(max-height:600px){#res>div:first-child{padding:10px 18px}#res>div:first-child img{width:34%;margin-bottom:6px}#rt{font-size:20px}#rv{font-size:42px}#rd{font-size:16px}#gift img{width:26vh}.gift h2{font-size:24px}}
 @media(max-height:500px) and (orientation:portrait){#res>div:first-child img{display:none}#gift img{width:20vh}.gift p,.gift .al{font-size:14px;margin:2px 0 6px}.gift button{min-height:44px}}
 @media(max-height:480px) and (orientation:landscape){#gift img{width:24vh;margin-bottom:0}.gift p{margin:2px 0 6px;font-size:14px;line-height:1.35}.gift .al{font-size:14px}.gift h2{font-size:22px}.gift button{min-height:44px}}
+@media(max-height:700px){.gift .pr{margin:0 0 2px;font-size:16px;line-height:1.15}}
+@media(max-height:500px){.gift .pr{font-size:14px;margin:0}#gift img{width:17vh}}
 </style>
 <dialog id="res" aria-labelledby="rt"><div><img src="logo.png" alt="Saboten"><h2 id="rt"></h2><p id="rv"></p><p id="rd"></p></div>
 <div class="gift" id="gift"><img src="oyster.webp" width="805" height="529" alt="접시에 담긴 굴카츠 2P">
-<h2 id="gt">굴카츠 2P 증정!</h2><p id="gp">메인메뉴 주문 고객 증정<br>이 화면을 직원에게 보여 주세요<br><span id="when"></span></p><p class="al">굴 알레르기가 있으시면<br>직원에게 말씀해 주세요</p><button id="next">한 번 더 하기</button></div></dialog>
+<h2 id="gt">굴카츠 2P 할인 혜택!</h2><p class="pr"><s>4,000원</s> <b>2,000원</b></p><p id="gp">메인메뉴 주문 고객 구매 혜택<br>이 화면을 직원에게 보여 주세요<br><span id="when"></span></p><p class="al">굴 알레르기가 있으시면<br>직원에게 말씀해 주세요</p><button id="next">한 번 더 하기</button></div></dialog>
 
 <script>{
 const $=i=>document.getElementById(i);
