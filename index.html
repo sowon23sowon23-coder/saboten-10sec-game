@@ -165,15 +165,11 @@ $('go').addEventListener('pointerdown',e=>{if(e.button===0){e.preventDefault();p
 $('go').addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();press(e.timeStamp)}});
 $('go').addEventListener('click',e=>{if(e.detail===0&&!e.pointerType)press(e.timeStamp)});
 $('go').addEventListener('contextmenu',e=>e.preventDefault());
-// PC에서는 전체화면을 쓰지 않음 (Edge 스케어웨어 차단기가 사기 페이지로 오인)
-const touch=matchMedia('(hover:none) and (pointer:coarse)').matches;
-const full=()=>{const r=document.documentElement;if(!touch||document.fullscreenElement||document.webkitFullscreenElement)return;
-  try{const p=r.requestFullscreen?r.requestFullscreen({navigationUI:'hide'}):r.webkitRequestFullscreen?.();p?.catch?.(()=>{})}catch{}};
-$('go').addEventListener('pointerup',()=>{try{ac?.resume()}catch{}if(running)full()});
+$('go').addEventListener('pointerup',()=>{try{ac?.resume()}catch{}});
 // 게임 의견: 구글 설문지로 전송 (응답은 연결된 구글 시트에 쌓임)
 const FORM={id:'1FAIpQLSc1bYxv5OS9VB5m7D6WkIDW65b4uxDfICWDttwihRhXd_SXbg',rate:'entry.1326502494',text:'entry.134313671'};
 $('say').hidden=!FORM.id;
-$('say').onclick=()=>{if(performance.now()<=lock)return;try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else if(document.webkitFullscreenElement)document.webkitExitFullscreen()}catch{}$('fb').showModal()};
+$('say').onclick=()=>{if(performance.now()<=lock)return;$('fb').showModal()};
 $('fx').onclick=$('dx').onclick=()=>$('fb').close();
 $('ff').onsubmit=async e=>{e.preventDefault();const r=$('ff').querySelector('input:checked');
   if(!r){$('fe').textContent='위에서 하나를 골라 주세요';return}
