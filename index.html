@@ -82,14 +82,16 @@ dialog::backdrop{background:#3b1a08cc}
 @media(max-height:880px){#res>div:first-child{padding:16px 20px}#res>div:first-child img{width:48%;margin-bottom:10px}#rv{font-size:64px}#gift img{width:min(68%,27vh)}#res .gift{padding:14px 20px 18px}.gift p{margin:6px 0 12px}}
 @media(max-height:700px){#res .gift{padding:10px 18px 16px}#gift img{width:min(60%,32vh);margin-bottom:4px}.gift p{margin:4px 0 8px;font-size:15px;line-height:1.4}.gift button{min-height:52px}}
 @media(max-height:600px){#res>div:first-child{padding:10px 18px}#res>div:first-child img{width:34%;margin-bottom:6px}#rt{font-size:20px}#rv{font-size:42px}#rd{font-size:16px}#gift img{width:26vh}.gift h2{font-size:24px}}
-@media(max-height:500px) and (orientation:portrait){#res>div:first-child img{display:none}#gift img{width:20vh}.gift p,.gift button{min-height:44px}}
+@media(max-height:500px) and (orientation:portrait){#res>div:first-child img{display:none}#gift img{width:20vh}.gift p{font-size:14px;margin:2px 0 6px}.gift button{min-height:44px}}
 @media(max-height:480px) and (orientation:landscape){#gift img{width:24vh;margin-bottom:0}.gift p{margin:2px 0 6px;font-size:14px;line-height:1.35}.gift h2{font-size:22px}.gift button{min-height:44px}}
 @media(max-height:700px){.gift .pr{margin:0 0 2px;font-size:16px;line-height:1.15}}
 @media(max-height:500px){.gift .pr{font-size:14px;margin:0}#gift img{width:17vh}}
+#gift .tm{display:inline-block;margin:2px 0 4px;padding:2px 16px;border-radius:99px;background:#fff8e6;color:var(--ink);font-weight:900;font-size:17px;line-height:1.5}
+@media(max-height:500px){#gift .tm{font-size:15px;margin:0}}
 </style>
 <dialog id="res" aria-labelledby="rt"><div><img src="logo.png" alt="Saboten"><h2 id="rt"></h2><p id="rv"></p><p id="rd"></p></div>
 <div class="gift" id="gift"><img src="oyster.webp" width="805" height="529" alt="접시에 담긴 굴카츠 2P">
-<h2 id="gt">굴카츠 2P 할인 혜택!</h2><p class="pr"><s>4,000원</s> <b>2,000원</b></p><p id="gp">메인메뉴 주문 고객 구매 혜택<br>이 화면을 직원에게 보여 주세요<br><span id="when"></span></p><button id="next">한 번 더 하기</button></div></dialog>
+<h2 id="gt">굴카츠 2P 할인 혜택!</h2><p class="pr"><s>4,000원</s> <b>2,000원</b></p><p class="tm">오후 1시부터 이용 가능</p><p id="gp">메인메뉴 주문 고객 구매 혜택<br>이 화면을 직원에게 보여 주세요<br><span id="when"></span></p><button id="next">한 번 더 하기</button></div></dialog>
 
 <script>{
 const $=i=>document.getElementById(i);
