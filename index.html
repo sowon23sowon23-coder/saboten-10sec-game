@@ -87,10 +87,24 @@ dialog::backdrop{background:#3b1a08cc}
 @media(max-height:500px){.gift .pr{font-size:14px;margin:0}#gift img{width:17vh}}
 #gift .tm{display:inline-block;margin:2px 0 4px;padding:2px 16px;border-radius:99px;background:#fff8e6;color:var(--ink);font-weight:900;font-size:17px;line-height:1.5}
 @media(max-height:500px){#gift .tm{font-size:15px;margin:0}}
+#res #say{width:auto;min-height:44px;background:none;color:#fff;font-weight:700;font-size:16px;text-decoration:underline;text-underline-offset:4px;margin-top:4px;padding:0 16px}#res #say:disabled{text-decoration:none;opacity:.85}
+@media(max-height:600px){#res .gift{padding-bottom:6px}#res #say{margin-top:0}}
+#fb form,#done{padding:clamp(16px,3vh,28px) 22px}#fb h2{font-size:clamp(24px,7vw,32px)}
+.rate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 16px}.rate label{position:relative}.rate input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.rate span{display:grid;place-items:center;min-height:56px;border:2px solid var(--ink);border-radius:16px;background:#fff;font-weight:900;font-size:clamp(15px,4.2vw,18px)}.rate input:checked+span{background:var(--gold);box-shadow:inset 0 0 0 2px var(--ink)}.rate input:focus-visible+span{outline:4px solid var(--green);outline-offset:2px}
+.q{display:block;text-align:left;font-weight:700;margin-bottom:6px}#ft2{display:block;width:100%;resize:none;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);padding:10px 12px;font:500 16px/1.45 "Noto Sans KR",sans-serif;-webkit-user-select:text;user-select:text}#ft2::placeholder{color:#7d6a5c}
+.pv{text-align:left;font-size:14px;margin-top:6px}#fe{color:var(--red);font-weight:700;min-height:26px}
+#send,#dx{width:100%;min-height:56px;border:0;border-radius:18px;background:var(--green);color:#fff;font-weight:900;font-size:20px}#send:disabled{opacity:.6}#fx{min-height:44px;border:0;background:none;text-decoration:underline;text-underline-offset:4px;padding:0 20px;margin-top:4px}#done p{margin:8px 0 20px}
 </style>
 <dialog id="res" aria-labelledby="rt"><div><img src="logo.png" alt="Saboten"><h2 id="rt"></h2><p id="rv"></p><p id="rd"></p></div>
 <div class="gift" id="gift"><img src="oyster.webp" width="805" height="529" alt="접시에 담긴 굴카츠 2P">
-<h2 id="gt">굴카츠 2P 할인 혜택!</h2><p class="pr"><s>4,000원</s> <b>2,000원</b></p><p class="tm">1월 10일~19일, 오후 1시부터</p><p id="gp">메인메뉴 주문 고객 구매 혜택<br>이 화면을 직원에게 보여 주세요</p><button id="next">한 번 더 하기</button></div></dialog>
+<h2 id="gt">굴카츠 2P 할인 혜택!</h2><p class="pr"><s>4,000원</s> <b>2,000원</b></p><p class="tm">1월 10일~19일, 오후 1시부터</p><p id="gp">메인메뉴 주문 고객 구매 혜택<br>이 화면을 직원에게 보여 주세요</p><button id="next">한 번 더 하기</button><button id="say">게임 의견 남기기</button></div></dialog>
+<dialog id="fb" aria-labelledby="fq"><form id="ff" novalidate><h2 id="fq">게임 어떠셨어요?</h2>
+<div class="rate" role="radiogroup" aria-labelledby="fq"><label><input type="radio" name="rate" id="r1" value="재밌어요"><span>재밌어요</span></label><label><input type="radio" name="rate" id="r2" value="보통이에요"><span>보통이에요</span></label><label><input type="radio" name="rate" id="r3" value="아쉬워요"><span>아쉬워요</span></label></div>
+<label for="ft2" class="q">한마디 남겨 주세요 (선택)</label><textarea id="ft2" rows="3" maxlength="200" placeholder="다음엔 이런 게임도 해 보고 싶어요"></textarea>
+<p class="pv">이름, 전화번호 같은 개인정보는 적지 말아 주세요</p><p id="fe" role="alert"></p>
+<button id="send">보내기</button><button type="button" id="fx">닫기</button></form>
+<div id="done" hidden><h2>의견 고맙습니다!</h2><p>다음 사보텐데이에 참고할게요</p><button type="button" id="dx">할인 화면으로 돌아가기</button></div></dialog>
 
 <script>{
 const $=i=>document.getElementById(i);
@@ -154,6 +168,18 @@ $('go').addEventListener('contextmenu',e=>e.preventDefault());
 const full=()=>{const r=document.documentElement;if(document.fullscreenElement||document.webkitFullscreenElement)return;
   try{const p=r.requestFullscreen?r.requestFullscreen({navigationUI:'hide'}):r.webkitRequestFullscreen?.();p?.catch?.(()=>{})}catch{}};
 $('go').addEventListener('pointerup',()=>{try{ac?.resume()}catch{}if(running)full()});
+// 게임 의견: 구글 설문지로 전송 (응답은 연결된 구글 시트에 쌓임)
+const FORM={id:'1FAIpQLSc1bYxv5OS9VB5m7D6WkIDW65b4uxDfICWDttwihRhXd_SXbg',rate:'entry.1326502494',text:'entry.134313671'};
+$('say').hidden=!FORM.id;
+$('say').onclick=()=>{if(performance.now()>lock)$('fb').showModal()};
+$('fx').onclick=$('dx').onclick=()=>$('fb').close();
+$('ff').onsubmit=async e=>{e.preventDefault();const r=$('ff').querySelector('input:checked');
+  if(!r){$('fe').textContent='위에서 하나를 골라 주세요';return}
+  $('fe').textContent='';$('send').disabled=true;$('send').textContent='보내는 중';
+  try{await fetch(`https://docs.google.com/forms/d/e/${FORM.id}/formResponse`,{method:'POST',mode:'no-cors',body:new URLSearchParams({[FORM.rate]:r.value,[FORM.text]:$('ft2').value.trim()})});
+    $('ff').hidden=true;$('done').hidden=false;$('say').disabled=true;$('say').textContent='의견을 보냈어요'}
+  catch{$('fe').textContent='보내지 못했어요. 다시 눌러 주세요'}
+  $('send').disabled=false;$('send').textContent='보내기'};
 $('next').onclick=()=>{if(performance.now()>lock)$('res').close()};
 $('res').addEventListener('close',()=>{ready();$('go').focus({preventScroll:true})});
 const label=()=>{$('snd').textContent=sound?'소리 켜짐':'소리 꺼짐';$('snd').setAttribute('aria-pressed',sound)};
